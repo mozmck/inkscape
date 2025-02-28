@@ -3,8 +3,8 @@
 
 #include "live_effects/effect.h"
 #include "live_effects/parameter/parameter.h"
-#include "live_effects/parameter/bool.h"
-#include "live_effects/parameter/integer.h"
+#include "live_effects/parameter/bool-param.h"
+#include "live_effects/parameter/integer-param.h"
 #include "live_effects/parameter/scalar-param.h"
 
 namespace Inkscape {
@@ -26,7 +26,6 @@ private:
     Geom::Point computeNormal(const std::vector<Geom::Point> &nodes, size_t i) const;
     double getTotalLength(const Geom::PathVector &pathv) const;
 
-    // Prohibit copy/assign
     LPEZigZag(const LPEZigZag&) = delete;
     LPEZigZag& operator=(const LPEZigZag&) = delete;
 };

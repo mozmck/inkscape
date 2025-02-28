@@ -11,9 +11,9 @@ namespace LivePathEffect {
 
 LPEZigZag::LPEZigZag(LivePathEffectObject *lpeobject)
     : Effect(lpeobject),
-      subdivisions("subdivisions", "Subdivisions", 2, 1, 100),
-      offset("offset", "Offset", 1.0, 0.0, 100.0),
-      is_absolute("is_absolute", "Absolute offset", true)
+      subdivisions("subdivisions", _("Subdivisions"), 2, 1, 100, 1, 10),  // Last 2 numbers: step, page
+      offset("offset", _("Offset"), 1.0, 0.0, 100.0),
+      is_absolute("is_absolute", _("Absolute offset"), true, true)  // Second true = widget visible
 {
     registerParameter(&subdivisions);
     registerParameter(&offset);
@@ -31,6 +31,7 @@ double LPEZigZag::getTotalLength(const Geom::PathVector &pathv) const
 {
     double total = 0.0;
     for (const auto &path : pathv) {
+        if (path.empty()) continue;
         total += path.length();
     }
     return total;
@@ -38,7 +39,8 @@ double LPEZigZag::getTotalLength(const Geom::PathVector &pathv) const
 
 Geom::Point LPEZigZag::computeNormal(const std::vector<Geom::Point> &nodes, size_t i) const
 {
-    if (nodes.size() < 2) return Geom::Point(0, 0);
+    if (nodes.size() < 2 || i >= nodes.size()) 
+        return Geom::Point(0, 0);
 
     Geom::Point dir;
     if (i == 0) {
@@ -46,15 +48,12 @@ Geom::Point LPEZigZag::computeNormal(const std::vector<Geom::Point> &nodes, size
     } else if (i == nodes.size() - 1) {
         dir = nodes[i] - nodes[i-1];
     } else {
-        Geom::Point prev_dir = nodes[i] - nodes[i-1];
-        Geom::Point next_dir = nodes[i+1] - nodes[i];
+        const Geom::Point prev_dir = nodes[i] - nodes[i-1];
+        const Geom::Point next_dir = nodes[i+1] - nodes[i];
         dir = (prev_dir + next_dir) / 2;
     }
 
-    if (dir.isZero()) return Geom::Point(0, 0);
-
-    dir = dir.normalized();
-    return dir.rot90();
+    return dir.isZero() ? Geom::Point(0,0) : dir.normalized().rot90();
 }
 
 void LPEZigZag::doEffect(SPCurve *curve)
@@ -63,28 +62,32 @@ void LPEZigZag::doEffect(SPCurve *curve)
     if (original_pathv.empty()) return;
 
     Geom::PathVector result_pathv;
-    double total_length = getTotalLength(original_pathv);
-    double effective_offset = is_absolute.get_value() ? 
+    const double total_length = getTotalLength(original_pathv);
+    const double effective_offset = is_absolute.get_value() ? 
         offset.get_value() : 
         offset.get_value() * total_length;
 
     for (const auto &path : original_pathv) {
+        if (path.empty()) continue;
+
         std::vector<Geom::Point> nodes;
         Geom::Path::const_iterator cit = path.begin();
 
         while (cit != path.end()) {
-            Geom::Curve const &c = *cit;
+            const Geom::Curve &c = *cit;
+            const int subdiv = subdivisions.get_value();
             std::vector<double> ts = {0.0};
-            for (int i = 1; i <= subdivisions.get_value(); ++i) {
-                ts.push_back(static_cast<double>(i) / (subdivisions.get_value() + 1));
+            
+            for (int i = 1; i <= subdiv; ++i) {
+                ts.push_back(static_cast<double>(i) / (subdiv + 1));
             }
             ts.push_back(1.0);
 
             auto subdivided = c.subdivide(ts);
-            for (size_t i = 0; i < subdivided.size(); ++i) {
-                nodes.push_back(subdivided[i].pointAt(0));
+            for (const auto &segment : subdivided) {
+                nodes.push_back(segment.initialPoint());
             }
-            nodes.push_back(subdivided.back().pointAt(1));
+            nodes.push_back(subdivided.back().finalPoint());
 
             ++cit;
         }
@@ -92,38 +95,38 @@ void LPEZigZag::doEffect(SPCurve *curve)
         if (path.closed() && !nodes.empty() && nodes.back() == path.initialPoint()) {
             nodes.pop_back();
         }
-    }
 
-    std::vector<Geom::Point> modified_nodes;
-    for (size_t i = 0; i < nodes.size(); ++i) {
-        Geom::Point node = nodes[i];
-        if (i % 2 == 1) { // Offset every other node
-            Geom::Point normal = computeNormal(nodes, i);
-            if (!normal.isZero()) {
-                double sign = (i / 2) % 2 == 0 ? 1.0 : -1.0;
-                node += normal * effective_offset * sign;
+        std::vector<Geom::Point> modified_nodes;
+        for (size_t i = 0; i < nodes.size(); ++i) {
+            Geom::Point node = nodes[i];
+            if (i % 2 == 1) { // Offset every other node
+                const Geom::Point normal = computeNormal(nodes, i);
+                if (!normal.isZero()) {
+                    const double sign = ((i / 2) % 2 == 0) ? 1.0 : -1.0;
+                    node += normal * effective_offset * sign;
+                }
             }
+            modified_nodes.push_back(node);
         }
-        modified_nodes.push_back(node);
-    }
 
-    if (!modified_nodes.empty()) {
-        Geom::PathBuilder builder(result_pathv);
-        builder.moveTo(modified_nodes[0]);
-        for (size_t i = 1; i < modified_nodes.size(); ++i) {
-            builder.lineTo(modified_nodes[i]);
+        if (!modified_nodes.empty()) {
+            Geom::PathBuilder builder(result_pathv);
+            builder.moveTo(modified_nodes[0]);
+            for (size_t i = 1; i < modified_nodes.size(); ++i) {
+                builder.lineTo(modified_nodes[i]);
+            }
+            if (path.closed()) {
+                builder.closePath();
+            }
+            builder.flush();
         }
-        if (original_pathv.front().closed()) {
-            builder.closePath();
-        }
-        builder.flush();
     }
 
     curve->set_pathvector(result_pathv);
 }
 
-// Registration
-LPEEffectRegister<LPEZigZag> zig_zag_effect("Zig-Zag", "Zig-Zag", "ZigZag");
+// Register effect
+LPEEffectRegister<LPEZigZag> zig_zag_effect("Zig-Zag", _("Zig-Zag"), "ZigZag");
 
 } // namespace LivePathEffect
 } // namespace Inkscape
