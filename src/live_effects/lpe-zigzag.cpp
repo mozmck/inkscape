@@ -1,19 +1,22 @@
 #include "lpe-zigzag.h"
 
+#include <glibmm/i18n.h>
+#include "helper/geom.h"  // For Geom::Point operations
 #include "display/curve.h"
 #include "2geom/path.h"
 #include "2geom/bezier-utils.h"
 #include "2geom/pathvector.h"
 #include "2geom/point.h"
 
+
 namespace Inkscape {
 namespace LivePathEffect {
 
 LPEZigZag::LPEZigZag(LivePathEffectObject *lpeobject)
     : Effect(lpeobject),
-      subdivisions("subdivisions", _("Subdivisions"), 2, 1, 100, 1, 10),  // Last 2 numbers: step, page
-      offset("offset", _("Offset"), 1.0, 0.0, 100.0),
-      is_absolute("is_absolute", _("Absolute offset"), true, true)  // Second true = widget visible
+      subdivisions("subdivisions", _("Subdivisions"), 2, 1, 100, 1, 10),
+      offset("offset", _("Offset"), 1.0, 0.0, 100.0, 0.1, 1.0),
+      is_absolute("is_absolute", _("Absolute offset"), true)
 {
     registerParameter(&subdivisions);
     registerParameter(&offset);

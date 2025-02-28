@@ -3,9 +3,7 @@
 
 #include "live_effects/effect.h"
 #include "live_effects/parameter/parameter.h"
-#include "live_effects/parameter/bool-param.h"
-#include "live_effects/parameter/integer-param.h"
-#include "live_effects/parameter/scalar-param.h"
+#include "live_effects/parameter/bool.h"
 
 namespace Inkscape {
 namespace LivePathEffect {
@@ -18,8 +16,8 @@ public:
     void doEffect(SPCurve *curve) override;
     void resetDefaults(SPItem *item) override;
 
-    IntegerParam subdivisions;
-    ScalarParam offset;
+    Parameter<int> subdivisions;
+    Parameter<double> offset;
     BoolParam is_absolute;
 
 private:
