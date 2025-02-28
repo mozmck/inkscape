@@ -11,9 +11,9 @@ namespace LivePathEffect {
 
 LPEZigZag::LPEZigZag(LivePathEffectObject *lpeobject)
     : Effect(lpeobject),
-      subdivisions(2, 1, 100, "subdivisions", "Subdivisions"),
-      offset(1.0, 0.0, 100.0, "offset", "Offset"),
-      is_absolute(true, "is_absolute", "Absolute offset")
+      subdivisions("subdivisions", "Subdivisions", 2, 1, 100),
+      offset("offset", "Offset", 1.0, 0.0, 100.0),
+      is_absolute("is_absolute", "Absolute offset", true)
 {
     registerParameter(&subdivisions);
     registerParameter(&offset);

@@ -4,8 +4,8 @@
 #include "live_effects/effect.h"
 #include "live_effects/parameter/parameter.h"
 #include "live_effects/parameter/bool.h"
-#include "live_effects/parameter/scalar.h"
 #include "live_effects/parameter/integer.h"
+#include "live_effects/parameter/scalar-param.h"
 
 namespace Inkscape {
 namespace LivePathEffect {
