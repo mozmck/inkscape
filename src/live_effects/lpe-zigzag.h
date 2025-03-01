@@ -1,8 +1,5 @@
-#ifndef INKSCAPE_LPE_ZIGZAG_H
-#define INKSCAPE_LPE_ZIGZAG_H
-
 #include "live_effects/effect.h"
-#include "live_effects/parameter/parameter.h"
+#include "live_effects/parameter/parameter.h"  // Only needed header
 #include "live_effects/parameter/bool.h"
 
 namespace Inkscape {
@@ -14,7 +11,7 @@ public:
     ~LPEZigZag() override;
 
     void doEffect(SPCurve *curve) override;
-    void resetDefaults(SPItem *item) override;
+    void resetDefaults(SPItem const* item) override;
 
     Parameter<int> subdivisions;
     Parameter<double> offset;
