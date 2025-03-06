@@ -66,6 +66,7 @@ set(live_effects_SRC
 	lpeobject.cpp
 	spiro-converters.cpp
 	spiro.cpp
+    lpe-zigzag.cpp
 
 	parameter/array.cpp
 	parameter/bool.cpp
@@ -164,6 +165,7 @@ set(live_effects_SRC
 	lpeobject.h
 	spiro-converters.h
 	spiro.h
+	lpe-zigzag.h
 
 	parameter/array.h
 	parameter/bool.h
