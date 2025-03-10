@@ -118,9 +118,9 @@ path_simplify(SPItem *item, float threshold, bool justCoalesce, double size)
 
     if (nodes_before_simplify < nodes_after_simplify) {
         if (patheffect) {
-            path->setAttribute("inkscape:original-d", orig_path_str.c_str());
+            item->setAttribute("inkscape:original-d", orig_path_str.c_str());
         } else {
-            path->setAttribute("d", orig_path_str.c_str());
+            item->setAttribute("d", orig_path_str.c_str());
         }
         return 0;
     }
