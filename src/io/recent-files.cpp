@@ -144,7 +144,8 @@ std::map<Glib::ustring, std::string> getShortenedPathMap(std::vector<Glib::RefPt
                                                 G_DIR_SEPARATOR_S,
                                                 G_DIR_SEPARATOR_S,
                                                 path_parts[j][size-1]);
-                } else {
+                } else if (i < size) {
+                    // parts[j][i] is a folder in the middle
                     shortened_path_map[display_uri] =
                         Glib::ustring::compose ("..%1%2%3..%4%5",
                                                 G_DIR_SEPARATOR_S,
@@ -152,6 +153,10 @@ std::map<Glib::ustring, std::string> getShortenedPathMap(std::vector<Glib::RefPt
                                                 G_DIR_SEPARATOR_S,
                                                 G_DIR_SEPARATOR_S,
                                                     path_parts[j][size-1]);
+                }
+                else {
+                    // This can happen in rare circumstances
+                    shortened_path_map[display_uri] = path_parts[j][size-1];
                 }
             }
         } else {
