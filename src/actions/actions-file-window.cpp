@@ -47,7 +47,7 @@ document_open(InkscapeWindow* win)
     // Open File Dialog
     auto files = Inkscape::choose_file_open_images(_("Select file(s) to open"), win, "/dialog/open/path", _("Open"));
     auto *app = InkscapeApplication::instance();
-    for (auto file : files) {
+    for (auto& file : files) {
         app->create_window(file);
     }
 }
