@@ -22,7 +22,7 @@
   <menu id="insert_node_menu">
     <section>
       <item>
-        <attribute name="label" translatable="yes"> Add node to Left</attribute>
+        <attribute name="label" translatable="yes">Add node to Left</attribute>
         <attribute name="action">node-toolbar.insert-min-x</attribute>
       </item>
       <item>
