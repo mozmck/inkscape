@@ -47,6 +47,7 @@ enum Domain {
     CREATE,
     CACHE,
     SHARED,
+    GRESOURCE,
     USER
 };
 
@@ -81,6 +82,10 @@ std::vector<std::string> get_filenames(Domain domain, Type type,
 std::vector<std::string> get_filenames(std::string path,
                                        std::vector<const char *> const &extensions={},
                                        std::vector<const char *> const &exclusions={});
+
+[[nodiscard]]
+std::vector<std::string> get_resources(Type type,
+                                       std::vector<const char *> const &extensions = {});
 
 [[nodiscard]]
 std::vector<std::string> get_foldernames(Type type,

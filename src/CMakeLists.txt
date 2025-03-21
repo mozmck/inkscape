@@ -288,6 +288,38 @@ list(APPEND inkscape_SRC
   ${CMAKE_BINARY_DIR}/src/inkscape-version.cpp
 )
 
+# -----------------------------------------------------------------------------
+# Generate resource file
+# -----------------------------------------------------------------------------
+
+add_custom_command(
+    OUTPUT ${CMAKE_BINARY_DIR}/include/inkscape-gresources.h
+    COMMAND glib-compile-resources
+        ${CMAKE_SOURCE_DIR}/share/inkscape.gresources.xml
+        --target=${CMAKE_BINARY_DIR}/include/inkscape-gresources.h
+        --internal
+        --generate
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/share/
+    COMMENT "Generating inkscape-gresources.h")
+
+add_custom_command(
+    OUTPUT ${CMAKE_BINARY_DIR}/src/inkscape-gresources.c always-run-gr-source
+    COMMAND glib-compile-resources
+        ${CMAKE_SOURCE_DIR}/share/inkscape.gresources.xml
+        --target=${CMAKE_BINARY_DIR}/src/inkscape-gresources.c
+        --internal
+        --generate
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/share/
+    COMMENT "Generating inkscape-gresources.c")
+
+list(APPEND inkscape_SRC
+  ${CMAKE_BINARY_DIR}/include/inkscape-gresources.h
+  ${CMAKE_BINARY_DIR}/src/inkscape-gresources.c
+)
+
+add_custom_target(build-gresources
+    DEPENDS always-run-gr-source
+)
 
 # -----------------------------------------------------------------------------
 # Load in subdirectories

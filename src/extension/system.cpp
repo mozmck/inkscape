@@ -460,6 +460,31 @@ build_from_file(gchar const *filename)
 }
 
 /**
+ * \brief    This function creates a module from a filename of an
+ *           XML description.
+ * \param    resource  The file holding the XML description of the module.
+ * \param    filename  The location the inx *would have had* on the disk.
+ *
+ * This function calls build_from_reprdoc with using sp_repr_read_file to create the reprdoc.
+ */
+void
+build_from_resource(std::string const &resource, std::string const &filename)
+{
+    auto doc = sp_repr_read_resource(resource, INKSCAPE_EXTENSION_URI);
+    if (!doc) {
+        g_critical("Inkscape::Extension::build_from_file() - XML description loaded from '%s' not valid.", resource.c_str());
+        return;
+    }
+
+    std::string dir = Glib::path_get_dirname(filename);
+    auto file_name = Glib::path_get_basename(filename);
+    if (!build_from_reprdoc(doc, {}, &dir, &file_name)) {
+        g_warning("Inkscape::Extension::build_from_file() - Could not parse extension from '%s'.", resource.c_str());
+    }
+    Inkscape::GC::release(doc);
+}
+
+/**
  * \brief Create a module from a buffer holding an XML description.
  * \param buffer The buffer holding the XML description of the module.
  * \param in_imp An owning pointer to a freshly created implementation.

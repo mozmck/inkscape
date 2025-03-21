@@ -24,6 +24,7 @@
 
 #include <sys/stat.h>
 
+#include <giomm/resource.h>
 #include <glibmm/convert.h>
 #include <glibmm/i18n.h>
 #include <glibmm/miscutils.h>
@@ -40,6 +41,7 @@ using Inkscape::IO::file_test;
 namespace Inkscape::IO::Resource {
 
 #define INKSCAPE_PROFILE_DIR "inkscape"
+#define INKSCAPE_GRESOURCE_PREFIX "/org/inkscape/"
 
 /**
  * @returns Path. Value is in platform-native encoding (see Glib::filename_to_utf8).
@@ -80,6 +82,7 @@ gchar *_get_path(Domain domain, Type type, char const *filename, char const *ext
         case SYSTEM:
             sysdir = "inkscape";
         case SHARED:
+        case GRESOURCE:
         case USER: {
             switch (type) {
                 case ATTRIBUTES: name = "attributes"; break;
@@ -105,6 +108,11 @@ gchar *_get_path(Domain domain, Type type, char const *filename, char const *ext
             }
         } break;
     }
+
+    if (domain == GRESOURCE) {
+        return g_build_path("/", INKSCAPE_GRESOURCE_PREFIX, name, filename, extra, nullptr);
+    }
+
     // Look for an over-ride in the local environment
     if (envor && domain == USER) {
         std::string env_dir = Glib::getenv(envor);
@@ -285,6 +293,41 @@ std::vector<std::string> get_filenames(std::string path, std::vector<const char 
     std::vector<std::string> ret;
     get_filenames_from_path(ret, Glib::filename_from_utf8(path), extensions, exclusions);
     return ret;
+}
+
+/**
+ * Look for GResources with the given type and extensions.
+ *
+ *  type - The type of files, e.g. TEMPLATES
+ *  extensions - A list of extensions to return, e.g. xml, svg
+ */
+std::vector<std::string> get_resources(Type type, std::vector<const char *> const &extensions)
+{
+    std::vector<std::string> resources;
+    std::vector<std::string> paths = {"/"};
+    auto const root = get_path_string(GRESOURCE, type);
+
+    // Recursive lookup
+    while(!paths.empty()) {
+        auto resource_path = paths.back();
+        auto resource_root = root + resource_path;
+        paths.pop_back();
+        for (auto &resource : Gio::Resource::enumerate_children_global(resource_root.c_str())) {
+            // If not extensions are specified, don't reject ANY files.
+            bool reject = !extensions.empty();
+
+            // Unreject any file which has one of the extensions.
+            for (auto &ext: extensions) {
+                reject ^= Glib::str_has_suffix(resource, ext);
+            }
+            if (resource.back() == '/') {
+                paths.emplace_back(resource_path + resource);
+            } else if(!reject) {
+                resources.emplace_back(resource_path + resource);
+            }
+        }
+    }
+    return resources;
 }
 
 /*
