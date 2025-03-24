@@ -40,9 +40,6 @@
 #include "util/statics.h"
 #include "util/units.h"
 
-using Inkscape::IO::Resource::SYSTEM;
-using Inkscape::IO::Resource::ICONS;
-
 namespace Inkscape {
 
 // SVG cursor unique ID/key

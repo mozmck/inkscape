@@ -92,7 +92,7 @@ gchar *_get_path(Domain domain, Type type, char const *filename, char const *ext
                 case FILTERS: name = "filters"; break;
                 case FONTS: name = "fonts"; break;
                 case FONTCOLLECTIONS: name = "fontcollections"; break;
-                case ICONS: name = "icons"; break;
+                case ICONS: name = "others"; break;
                 case KEYS: name = "keys"; break;
                 case MARKERS: name = "markers"; break;
                 case PAINT: name = "paint"; break;

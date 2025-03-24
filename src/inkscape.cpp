@@ -240,12 +240,17 @@ Application::Application(bool use_gui) :
         auto display = Gdk::Display::get_default();
         auto icon_theme = Gtk::IconTheme::get_for_display(display);
         auto search_paths = icon_theme->get_search_path();
+        search_paths.clear();
         // prepend search paths or else hicolor icons fallback will fail
         for (auto type : {USER, SHARED, SYSTEM}) {
             auto path = get_path_string(type, ICONS);
             if (!path.empty()) {
+                g_warning(" > '%s'", path.c_str());
                 search_paths.insert(search_paths.begin(), path);
             }
+        }
+        for (auto &path : search_paths) {
+            g_warning(" < '%s'", path.c_str());
         }
         icon_theme->set_search_path(search_paths);
 
