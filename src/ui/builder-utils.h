@@ -18,6 +18,10 @@
 #include <glibmm/refptr.h>
 #include <gtkmm/builder.h>
 
+extern "C" {
+#include "inkscape-gresources.h"
+}
+
 namespace Inkscape {
 namespace UI {
 

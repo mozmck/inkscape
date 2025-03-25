@@ -37,6 +37,7 @@
 
 #include "preferences.h"
 
+#include <giomm/resource.h>
 #include <glibmm/miscutils.h>
 
 using Inkscape::IO::Writer;
@@ -316,6 +317,19 @@ Document *sp_repr_read_file (const gchar * filename, const gchar *default_ns, bo
     }
 
     return rdoc;
+}
+
+Document *sp_repr_read_resource(std::string const &resource, const gchar *default_ns)
+{
+    try {
+        if (auto bytes = Gio::Resource::lookup_data_global(resource)) {
+            auto size = bytes->get_size();
+            return sp_repr_read_mem(reinterpret_cast<char const *>(bytes->get_data(size)), size, default_ns);
+        }
+    } catch (Glib::Error& ex) {
+        g_warning("Cannot load resource file: %s", ex.what());
+    }
+    return nullptr;
 }
 
 /**

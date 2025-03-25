@@ -48,6 +48,7 @@ void save(Extension *key, SPDocument *doc, char const *filename,
           Inkscape::Extension::FileSaveMethod save_method);
 Print *get_print(char const *key);
 void build_from_file(char const *filename);
+void build_from_resource(std::string const &resource, std::string const &filename);
 void build_from_mem(char const *buffer, std::unique_ptr<Implementation::Implementation> in_imp);
 
 /**

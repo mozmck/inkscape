@@ -247,9 +247,14 @@ init()
     load_user_extensions();
     load_shared_extensions();
 
-    for(auto &filename: get_filenames(SYSTEM, EXTENSIONS, {SP_MODULE_EXTENSION})) {
-        build_from_file(filename.c_str());
+    // We need to tell it where the inx would have been so it can match py files
+    auto const resource_root = get_path_string(GRESOURCE, EXTENSIONS);
+    auto const system_root = get_path_string(SYSTEM, EXTENSIONS);
+
+    for(auto &resource : get_resources(EXTENSIONS, {SP_MODULE_EXTENSION})) {
+        build_from_resource(resource_root + resource, system_root + resource);
     }
+
 
     /* this is at the very end because it has several catch-alls
      * that are possibly over-ridden by other extensions (such as
