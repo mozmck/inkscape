@@ -54,6 +54,7 @@
 #include "ui/tools/tool-base.h"
 #include "ui/util.h"
 #include "ui/widget/generic/spin-button.h"
+#include "ui/widget/property-widget.h"
 #include "util/font-discovery.h"
 
 static bool desktop_is_active(SPDesktop const *d)
@@ -165,6 +166,7 @@ Application::Application(bool use_gui) :
         Inkscape::UI::ThemeContext::initialize_source_syntax_styles();
         // register custom widget types
         Inkscape::UI::Widget::InkSpinButton::register_type();
+        Inkscape::UI::Widget::PropertyWidget::register_type();
     }
 
     /* set language for user interface according setting in preferences */

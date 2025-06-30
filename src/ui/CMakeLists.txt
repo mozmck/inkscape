@@ -275,6 +275,7 @@ set(ui_SRC
 	widget/pattern-editor.cpp
 	widget/point.cpp
 	widget/preferences-widget.cpp
+	widget/property-widget.cpp
 	widget/random.cpp
 	widget/registered-widget.cpp
 	widget/registry.cpp
@@ -607,6 +608,7 @@ set(ui_SRC
 	widget/pattern-editor.h
 	widget/point.h
 	widget/preferences-widget.h
+	widget/property-widget.h
 	widget/random.h
 	widget/registered-enums.h
 	widget/registered-widget.h
