@@ -54,6 +54,7 @@
 #include "ui/tools/tool-base.h"
 #include "ui/util.h"
 #include "ui/widget/generic/spin-button.h"
+#include "ui/widget/preference-widgets.h"
 #include "ui/widget/property-widget.h"
 #include "util/font-discovery.h"
 
@@ -167,6 +168,8 @@ Application::Application(bool use_gui) :
         // register custom widget types
         Inkscape::UI::Widget::InkSpinButton::register_type();
         Inkscape::UI::Widget::PropertyWidget::register_type();
+        UI::Widget::PreferenceCheckButton::register_type();
+        UI::Widget::PreferenceSpinButton::register_type();
     }
 
     /* set language for user interface according setting in preferences */
