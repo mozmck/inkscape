@@ -247,6 +247,15 @@ add_unit_tests(TEST_SOURCES
                             "renderer/surface-test.cpp"
                     EXTRA_LIBS renderer_unit_lib colors_unit_lib)
 
+get_drawing_unit_lib()
+add_unit_tests(TEST_SOURCES 
+                            "renderer/drawing-filter-gaussian-blur-test.cpp"
+                            "renderer/drawing-filter-slot-test.cpp"
+                            "renderer/drawing-filter-test.cpp"
+                    SOURCES "mocks/util-units-filename.cpp"
+                            "mocks/util-numeric-precision.cpp"
+                    EXTRA_LIBS renderer_unit_lib drawing_unit_lib colors_unit_lib)
+
 add_unit_test(css-syntactic-decomposition-test TEST_SOURCE "css-syntactic-decomposition-test.cpp"
                                                    SOURCES "css/syntactic-decomposition.cpp"
                                                 EXTRA_LIBS GLibmm::GLibmm croco_LIB)
