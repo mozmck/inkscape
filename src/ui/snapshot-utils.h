@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-#ifndef INKSCAPE_UI_CONVERSIONS_H
-#define INKSCAPE_UI_CONVERSIONS_H
+#ifndef INKSCAPE_UI_SNAPSHOT_UTILS_H
+#define INKSCAPE_UI_SNAPSHOT_UTILS_H
 
 #include <graphene.h>
 #include <gsk/gsk.h>
@@ -86,4 +86,4 @@ std::vector<GskColorStop> createPreviewStops(SPGradient *gradient);
 
 } // namespace Inkscape::UI
 
-#endif // INKSCAPE_UI_CONVERSIONS_H
+#endif // INKSCAPE_UI_SNAPSHOT_UTILS_H
