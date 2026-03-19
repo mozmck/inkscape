@@ -435,7 +435,7 @@ void CamPanel::_on_op_add()
     op.id      = _job->next_operation_id();
     op.name    = _("New Operation");
     op.type    = _job->machine.is_sheet_cutting() ?
-                 CAM::OperationType::PROFILE : CAM::OperationType::PROFILE;
+                 CAM::OperationType::PROFILE : CAM::OperationType::POCKET;
     op.order   = static_cast<int>(_job->operations.size());
     op.enabled = true;
 

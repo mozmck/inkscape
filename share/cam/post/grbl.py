@@ -16,7 +16,6 @@ POST_EXT         = ".nc"
 
 import sys
 import json
-import math
 
 
 def _read_job():
