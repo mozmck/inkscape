@@ -116,6 +116,7 @@ set(ui_SRC
 	dialog/about.cpp
 	dialog/align-and-distribute.cpp
 	dialog/calligraphic-profile-rename.cpp
+	dialog/cam-panel.cpp
 	dialog/clonetiler.cpp
 	dialog/color-item.cpp
 	dialog/command-palette.cpp

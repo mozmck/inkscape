@@ -34,6 +34,7 @@ static const std::vector<std::vector<Glib::ustring>> raw_data_dialogs =
 {
     // clang-format off
     {"win.dialog-open('AlignDistribute')",    N_("Open Align and Distribute"), SECTION,  N_("Align and distribute objects")                                                           },
+    {"win.dialog-open('CAMPanel')",           N_("Open CAM"),                  SECTION,  N_("Open CAM panel to create toolpaths for CNC machines")                                    },
     {"win.dialog-open('CloneTiler')",         N_("Open Clone Tiler"),          SECTION,  N_("Create multiple clones of selected object, arranging them into a pattern or scattering") },
     {"win.dialog-open('DocumentProperties')", N_("Open Document Properties"),  SECTION,  N_("Edit properties of this document (to be saved with the document)")                       },
     {"win.dialog-open('DocumentResources')",  N_("Open Document Resources"),   SECTION,  N_("Show document overview and resources") },

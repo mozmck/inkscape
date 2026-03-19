@@ -1222,6 +1222,17 @@
         </item>
       </section>
     </submenu>
+    <submenu id="cam-menu">
+      <attribute name="label" translatable="yes">_CAM</attribute>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_CAM Panel...</attribute>
+          <attribute name="action">win.dialog-open</attribute>
+          <attribute name="target">CAMPanel</attribute>
+          <attribute name="icon">dialog-transform</attribute>
+        </item>
+      </section>
+    </submenu>
     <submenu id="help-menu">
       <attribute name="label" translatable="yes">_Help</attribute>
       <section>
