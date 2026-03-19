@@ -309,6 +309,7 @@ list(APPEND inkscape_SRC
 # these call add_inkscape_source
 add_subdirectory(actions)
 add_subdirectory(async)
+add_subdirectory(cam)
 add_subdirectory(color)
 add_subdirectory(debug)
 add_subdirectory(display)

@@ -71,6 +71,12 @@ install(DIRECTORY themes DESTINATION ${INKSCAPE_SHARE_INSTALL}
     PATTERN "*.md" EXCLUDE
 )
 
+# CAM post-processor scripts
+install(DIRECTORY cam DESTINATION ${INKSCAPE_SHARE_INSTALL}
+    COMPONENT main
+    PATTERN "*.py"
+)
+
 
 # appdata and desktop files, bash completions
 if(UNIX)
